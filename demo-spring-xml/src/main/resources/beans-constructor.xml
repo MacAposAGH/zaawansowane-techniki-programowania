@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+http://www.springframework.org/schema/beans/spring-beans-2.0.xsd">
+
+    <bean id="asteriskPrettifier" class="prettifier.OzdobnikGwiazdki"/>
+    <bean id="otherPrettifier" class="prettifier.OzdobnikInny"/>
+
+    <bean id="niceWriter" class="writer.NiceWriter">
+        <property name="prettifier" ref="otherPrettifier"/>
+    </bean>
+
+    <bean id="writer" class="writer.Writer"/>
+
+    <bean id="test" class="test.Test">
+        <constructor-arg ref="writer"/>
+        <property name="imie" value="Pan Maciej"/>
+    </bean>
+
+
+</beans>
